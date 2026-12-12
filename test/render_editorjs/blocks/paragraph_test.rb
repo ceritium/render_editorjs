@@ -55,6 +55,11 @@ class RenderEditorjs::Blocks::ParagraphTest < Minitest::Test
     assert_equal '<p><a href="test">hello</a> world</p>', output
   end
 
+  test "#render with br tag" do
+    output = Block.new.render("text" => "hello<br>world<br class='x'>")
+    assert_equal "<p>hello<br>world<br></p>", output
+  end
+
   test "#render with mark tag and class attribute" do
     text = "<mark class='test'>hello</mark> world"
     output = Block.new.render("text" => text)
