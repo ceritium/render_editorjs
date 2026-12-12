@@ -1,5 +1,12 @@
 # RenderEditorjs
 
+<a href="https://pulso.run/?utm_source=github&utm_medium=readme&utm_campaign=render_editorjs">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/sponsor-pulso-dark.svg">
+    <img alt="Sponsored by Pulso: your data already knows what went wrong. Pulso runs your SQL on a schedule, opens a signal when something needs attention, and walks the right person through fixing it." src="docs/sponsor-pulso-light.svg" width="830">
+  </picture>
+</a>
+
 A modular and customizable Ruby renderer for [Editor.js](https://editorjs.io/).
 
 This gem takes inspiration from [editor_js](https://github.com/xiaohui-zhangxh/editor_js).
