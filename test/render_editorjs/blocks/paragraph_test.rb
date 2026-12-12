@@ -55,6 +55,25 @@ class RenderEditorjs::Blocks::ParagraphTest < Minitest::Test
     assert_equal '<p><a href="test">hello</a> world</p>', output
   end
 
+  [
+    "javascript:alert(1)",
+    " JaVaScRiPt:alert(1)",
+    "jav&#x09;ascript:alert(1)",
+    "data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=="
+  ].each do |href|
+    test "#render drops a #{href} link" do
+      output = Block.new.render("text" => "<a href=\"#{href}\">hello</a>")
+      assert_equal "<p><a>hello</a></p>", output
+    end
+  end
+
+  test "#render keeps http, https, mailto, tel and relative links" do
+    %w[http://a.test https://a.test mailto:a@a.test tel:+34600000000 /path #anchor].each do |href|
+      output = Block.new.render("text" => "<a href=\"#{href}\">hello</a>")
+      assert_equal "<p><a href=\"#{href}\">hello</a></p>", output
+    end
+  end
+
   test "#render with mark tag and class attribute" do
     text = "<mark class='test'>hello</mark> world"
     output = Block.new.render("text" => text)

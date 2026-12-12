@@ -51,4 +51,9 @@ class RenderEditorjs::Blocks::NestedListTest < Minitest::Test
     assert_equal "<ul><li>simple</li><li>list</li></ul>", instance.render(unordered_list)
     assert_equal "<ul><li>A<ul><li>B<ul><li>C</li></ul></li></ul></li></ul>", instance.render(nested_list)
   end
+
+  test "#render drops a javascript: link" do
+    list = { "style" => "unordered", "items" => [{ "content" => "<a href=\"javascript:alert(1)\">hello</a>" }] }
+    assert_equal "<ul><li><a>hello</a></li></ul>", instance.render(list)
+  end
 end

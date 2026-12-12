@@ -56,6 +56,7 @@ module RenderEditorjs
           text,
           elements: options[:safe_tags].keys,
           attributes: options[:safe_tags].select { |_k, v| v },
+          protocols: SAFE_PROTOCOLS,
           remove_contents: true
         )
       end

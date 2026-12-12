@@ -63,6 +63,7 @@ module RenderEditorjs
           text,
           elements: SAFE_TAGS.keys,
           attributes: SAFE_TAGS.select { |_k, v| v },
+          protocols: SAFE_PROTOCOLS,
           remove_contents: true
         )
       end

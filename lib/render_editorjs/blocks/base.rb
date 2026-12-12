@@ -7,6 +7,11 @@ require "sanitize"
 module RenderEditorjs
   module Blocks
     class Base
+      # Without a protocol allowlist, Sanitize keeps href="javascript:...".
+      SAFE_PROTOCOLS = {
+        "a" => { "href" => ["http", "https", "mailto", "tel", :relative] }
+      }.freeze
+
       include ActionView::Helpers::TagHelper
       include ActionView::Helpers::TextHelper
 
